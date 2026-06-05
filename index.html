@@ -1,260 +1,48 @@
-<!DOCTYPE html>
-<html lang="uk">
-<head>
+// Плавна прокрутка меню
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
-<title>
-Інспектори сектору "Служба освітньої безпеки"
-Полтавського РУП ГУНП в Полтавській області
-</title>
+    anchor.addEventListener('click', function (e) {
 
-<link rel="stylesheet" href="css/style.css">
+        e.preventDefault();
 
-</head>
+        document.querySelector(
+            this.getAttribute('href')
+        ).scrollIntoView({
+            behavior: 'smooth'
+        });
 
-<body>
+    });
 
-<header class="hero">
+});
 
-<div class="hero-content">
+// Анімація появи карток
 
-<h1>
-ІНСПЕКТОРИ СЕКТОРУ
-«СЛУЖБА ОСВІТНЬОЇ БЕЗПЕКИ»
-</h1>
+const cards = document.querySelectorAll(
+'.officer-card, .news-card'
+);
 
-<h2>
-Полтавського РУП ГУНП
-в Полтавській області
-</h2>
+const observer = new IntersectionObserver(entries => {
 
-<p>
-Безпечна школа • Захищені діти • Сильна громада
-</p>
+    entries.forEach(entry => {
 
-<a href="#inspectors" class="btn">
-Переглянути інспекторів
-</a>
+        if(entry.isIntersecting){
 
-</div>
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
 
-</header>
+        }
 
-<nav>
+    });
 
-<ul>
+});
 
-<li>
-<a href="#about">Про службу</a>
-</li>
+cards.forEach(card => {
 
-<li>
-<a href="#inspectors">Інспектори</a>
-</li>
+    card.style.opacity = 0;
+    card.style.transform = 'translateY(50px)';
+    card.style.transition = '1s';
 
-<li>
-<a href="#news">Новини</a>
-</li>
+    observer.observe(card);
 
-<li>
-<a href="#contacts">Контакти</a>
-</li>
-
-</ul>
-
-</nav>
-
-<section id="about">
-
-<div class="container">
-
-<h2>
-Про службу освітньої безпеки
-</h2>
-
-<p>
-
-Служба освітньої безпеки створена для забезпечення
-безпечного освітнього середовища, профілактики
-правопорушень серед дітей та формування правової культури.
-
-</p>
-
-</div>
-
-</section>
-
-<section id="inspectors">
-
-<div class="container">
-
-<h2>
-Наші інспектори
-</h2>
-
-<div class="officers-grid">
-
-<div class="officer-card">
-
-<img src="img/kravchyna.jpg">
-
-<h3>
-Кравчина В.І.
-</h3>
-
-<p>
-Щербанівський ліцей
-</p>
-
-<a href="inspectors/kravchyna.html">
-Детальніше
-</a>
-
-</div>
-
-<div class="officer-card">
-
-<img src="img/silhouette.png">
-
-<h3>
-Жорник Т.В.
-</h3>
-
-<p>
-Розсошенська гімназія
-</p>
-
-<a href="#">
-Детальніше
-</a>
-
-</div>
-
-<div class="officer-card">
-
-<img src="img/silhouette.png">
-
-<h3>
-Дорошко О.О.
-</h3>
-
-<p>
-Терешківський ліцей
-</p>
-
-<a href="#">
-Детальніше
-</a>
-
-</div>
-
-<div class="officer-card">
-
-<img src="img/silhouette.png">
-
-<h3>
-Антонова Р.М.
-</h3>
-
-<p>
-Супрунівський НВК
-</p>
-
-<a href="#">
-Детальніше
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="news">
-
-<div class="container">
-
-<h2>
-Останні новини
-</h2>
-
-<div class="news-grid">
-
-<div class="news-card">
-
-<h3>
-Урок доброчесності
-</h3>
-
-<p>
-Інспектор Владислав Кравчина провів
-інтерактивний урок для старшокласників.
-</p>
-
-</div>
-
-<div class="news-card">
-
-<h3>
-Безпека в інтернеті
-</h3>
-
-<p>
-Поліцейські застерегли школярів
-від вербування через соцмережі.
-</p>
-
-</div>
-
-<div class="news-card">
-
-<h3>
-Мінна безпека
-</h3>
-
-<p>
-Практичні заняття для учнів області.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="contacts">
-
-<div class="container">
-
-<h2>
-Контакти
-</h2>
-
-<p>
-Полтавське районне управління поліції
-</p>
-
-<p>
-ГУНП в Полтавській області
-</p>
-
-</div>
-
-</section>
-
-<footer>
-
-© 2026 Служба освітньої безпеки
-
-</footer>
-
-<script src="js/script.js"></script>
-
-</body>
-</html>
+});
